@@ -36,3 +36,5 @@
 
 # ignore text files references
 /source_material
+
+*.DS_Store

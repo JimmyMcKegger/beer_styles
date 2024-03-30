@@ -80,7 +80,7 @@ module Types
       argument :tag, String, required: true
     end
 
-    def stylesByTag(tag:, **args)
+    def stylesByTag(tag:, **_args)
       Style.where('tags LIKE ?', "%#{tag}%")
     end
   end
