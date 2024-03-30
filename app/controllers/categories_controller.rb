@@ -12,11 +12,10 @@ class CategoriesController < ApplicationController
     @category = Category.find_by(id: params[:id])
 
     if @category.nil?
-      flash[:alert] = "Category not found"
+      flash[:alert] = 'Category not found'
       redirect_to root_path
     else
       @styles = @category.styles
     end
   end
-
 end
