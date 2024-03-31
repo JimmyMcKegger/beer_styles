@@ -6,6 +6,11 @@ module Types
 
     description 'A style of beer'
     field :id, ID, null: false
+
+    def id
+      object.to_global_id.to_s
+    end
+
     field :name, String, null: false
     field :category, Types::CategoryType, null: true
     field :bjcp_category, String, null: true
@@ -19,13 +24,8 @@ module Types
     field :comments, String, null: true
     field :vital_statistics, String, null: true
     field :commercial_examples, String, null: true
-    field :tags, [String], null: true
     field :created_at, GraphQL::Types::ISO8601DateTime, null: false
     field :updated_at, GraphQL::Types::ISO8601DateTime, null: false
-
-    def tags
-      object.tags.split(',').map(&:strip)
-    end
 
     def self.authorized?(_object, context)
       context[:current_user]

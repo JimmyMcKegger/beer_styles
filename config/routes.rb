@@ -24,6 +24,8 @@ Rails.application.routes.draw do
 
   get 'signup', to: 'users#new'
 
+  get 'tags', to: 'tags#index'
+
   resources :users do
     post 'generate_token'
   end

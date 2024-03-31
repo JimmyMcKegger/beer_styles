@@ -4,6 +4,11 @@ module Types
   class UserType < Types::BaseObject
     description 'A user of the application'
     field :id, ID, null: true
+
+    def id
+      object.to_global_id.to_s
+    end
+
     field :name, String, null: false
     field :email, String, null: false
     field :liked_styles, [Types::StyleType], null: true

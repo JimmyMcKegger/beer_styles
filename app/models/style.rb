@@ -1,10 +1,14 @@
 # frozen_string_literal: true
 
 class Style < ApplicationRecord
+  include GlobalID::Identification
   # relationships
   belongs_to :category
   has_many :likes, dependent: :destroy
   has_many :fans, through: :likes, source: :user
+  has_many :style_tags, dependent: :destroy
+  has_many :tags, through: :style_tags
+
 
   # callbacks
   before_save :set_slug
