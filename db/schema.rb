@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_03_30_184931) do
+ActiveRecord::Schema[7.0].define(version: 2024_04_01_100955) do
   create_table "api_client_sessions", force: :cascade do |t|
     t.integer "user_id"
     t.string "key"
@@ -61,7 +61,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_03_30_184931) do
     t.text "comments"
     t.text "vital_statistics"
     t.text "commercial_examples"
-    t.text "tags"
     t.integer "category_id"
     t.index ["category_id"], name: "index_styles_on_category_id"
   end
