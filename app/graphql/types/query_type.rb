@@ -89,7 +89,5 @@ module Types
     def tags(**_args)
       Tag.all
     end
-
-
   end
 end

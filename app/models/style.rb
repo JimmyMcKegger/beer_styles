@@ -9,7 +9,6 @@ class Style < ApplicationRecord
   has_many :style_tags, dependent: :destroy
   has_many :tags, through: :style_tags
 
-
   # callbacks
   before_save :set_slug
 

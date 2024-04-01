@@ -2,7 +2,6 @@
 
 module Types
   class CategoryType < Types::BaseObject
-
     implements GraphQL::Types::Relay::Node
 
     description 'A category of beer styles'

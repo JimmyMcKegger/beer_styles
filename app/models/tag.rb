@@ -6,6 +6,6 @@ class Tag < ApplicationRecord
   has_many :styles, through: :style_tags
 
   def to_s
-    self.name
+    name
   end
 end
