@@ -1,5 +1,4 @@
 namespace :tag_styles do
-<<<<<<< HEAD
   desc "Associates tags with styles"
   task import_tags: :environment do
     require 'json'
@@ -33,6 +32,4 @@ namespace :tag_styles do
       end
     end
   end
-=======
->>>>>>> 4d695a78bae3cb89fd9cc5b6490067bde050ab92
 end
