@@ -1,8 +1,8 @@
 <section class="style-details pt-5">
   <div class="container">
     <div class="row">
-      <div class="col-md-8 mx-auto">
-        <div class="card shadow-sm">
+      <div class="col-md-8">
+        <div class="card shadow-sm mb-4">
           <div class="card-body">
             <h1 class="card-title"><%= @style.name %></h1>
             <h3 class="card-subtitle mb-2 text-muted"><%= @style.bjcp_category %></h3>
@@ -33,6 +33,18 @@
             <% if current_user_admin? %>
               <%= link_to "Edit", edit_style_path(@style), class: "btn btn-warning" %>
               <%= link_to "Delete", @style, class: "btn btn-danger", data: { turbo_method: :delete, turbo_confirm: "Are you sure?"} %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Tags</h5>
+            <% @tags.each do |tag| %>
+              <%= link_to tag_path(tag), class: "badge bg-primary text-white mb-2" do %>
+                <%= tag.name %>
+              <% end %>
             <% end %>
           </div>
         </div>

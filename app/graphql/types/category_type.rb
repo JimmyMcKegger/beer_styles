@@ -6,6 +6,11 @@ module Types
 
     description 'A category of beer styles'
     field :id, ID, null: false
+
+    def id
+      object.to_global_id.to_s
+    end
+
     field :name, String, null: false
     field :description, String, null: false
     field :styles, Types::StyleType.connection_type, null: false

@@ -9,8 +9,7 @@ module StylesHelper
       'Flavor' => style.flavor,
       'Mouthfeel' => style.mouthfeel,
       'Comments' => style.comments,
-      'History' => style.history,
-      'Tags' => style.tags
+      'History' => style.history
     }
 
     html = ''

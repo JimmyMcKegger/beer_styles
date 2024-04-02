@@ -51,7 +51,7 @@ module Types
     end
 
     def category(id:)
-      Category.where(id:).first
+      GlobalID::Locator.locate(id)
     end
 
     field :categories, Types::CategoryType.connection_type, null: false
@@ -72,16 +72,22 @@ module Types
     end
 
     def style(id:)
-      Style.where(id:).first
+      GlobalID::Locator.locate(id)
     end
 
-    field :stylesByTag, Types::StyleType.connection_type, null: true do
-      description 'Find styles by tag'
-      argument :tag, String, required: true
+    field :tag, Types::TagType, null: true do
+      description 'A descriptive tag'
+      argument :id, ID, required: true
     end
 
-    def stylesByTag(tag:, **_args)
-      Style.where('tags LIKE ?', "%#{tag}%")
+    def tag(id:)
+      GlobalID::Locator.locate(id)
+    end
+
+    field :tags, Types::TagType.connection_type, null: false
+
+    def tags(**_args)
+      Tag.all
     end
   end
 end

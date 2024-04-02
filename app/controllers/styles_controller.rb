@@ -41,6 +41,7 @@ class StylesController < ApplicationController
 
   def new
     @style = Style.new
+    @tags = Tag.all
   end
 
   def create
@@ -56,7 +57,9 @@ class StylesController < ApplicationController
     @like = current_user.liked_styles.find_by(slug: params[:id])
   end
 
-  def edit; end
+  def edit
+    @tags = Tag.all
+  end
 
   def update
     if @style.update(style_params)
@@ -77,6 +80,7 @@ class StylesController < ApplicationController
 
   def set_style
     @style = Style.find_by!(slug: params[:id])
+    @tags = @style.tags
   end
 
   def style_params

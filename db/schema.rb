@@ -12,7 +12,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 20_240_218_090_720) do
+ActiveRecord::Schema[7.0].define(version: 20_240_401_100_955) do
   create_table 'api_client_sessions', force: :cascade do |t|
     t.integer 'user_id'
     t.string 'key'
@@ -36,6 +36,15 @@ ActiveRecord::Schema[7.0].define(version: 20_240_218_090_720) do
     t.index ['user_id'], name: 'index_likes_on_user_id'
   end
 
+  create_table 'style_tags', force: :cascade do |t|
+    t.integer 'style_id', null: false
+    t.integer 'tag_id', null: false
+    t.datetime 'created_at', null: false
+    t.datetime 'updated_at', null: false
+    t.index ['style_id'], name: 'index_style_tags_on_style_id'
+    t.index ['tag_id'], name: 'index_style_tags_on_tag_id'
+  end
+
   create_table 'styles', force: :cascade do |t|
     t.string 'name'
     t.string 'description'
@@ -54,9 +63,14 @@ ActiveRecord::Schema[7.0].define(version: 20_240_218_090_720) do
     t.text 'comments'
     t.text 'vital_statistics'
     t.text 'commercial_examples'
-    t.text 'tags'
     t.integer 'category_id'
     t.index ['category_id'], name: 'index_styles_on_category_id'
+  end
+
+  create_table 'tags', force: :cascade do |t|
+    t.string 'name'
+    t.datetime 'created_at', null: false
+    t.datetime 'updated_at', null: false
   end
 
   create_table 'users', force: :cascade do |t|
