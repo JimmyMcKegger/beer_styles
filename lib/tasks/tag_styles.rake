@@ -1,5 +1,7 @@
+# frozen_string_literal: true
+
 namespace :tag_styles do
-  desc "Associates tags with styles"
+  desc 'Associates tags with styles'
   task import_tags: :environment do
     require 'json'
 

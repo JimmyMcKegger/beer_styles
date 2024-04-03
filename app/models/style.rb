@@ -8,6 +8,8 @@ class Style < ApplicationRecord
   has_many :fans, through: :likes, source: :user
   has_many :style_tags, dependent: :destroy
   has_many :tags, through: :style_tags
+  has_many :style_examples, dependent: :destroy
+  has_many :beers, through: :style_examples
 
   # callbacks
   before_save :set_slug
@@ -52,6 +54,10 @@ class Style < ApplicationRecord
 
   def self.uncategorised
     where(bjcp_category: nil).or(where(overall_impression: nil)).or(where(overall_impression: ''))
+  end
+
+  def commercial_examples
+    beers.pluck(:name)
   end
 
   private
