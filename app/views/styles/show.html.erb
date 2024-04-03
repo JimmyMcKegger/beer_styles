@@ -37,6 +37,7 @@
           </div>
         </div>
       </div>
+
       <div class="col-md-4">
         <div class="card shadow-sm">
           <div class="card-body">
@@ -48,6 +49,18 @@
             <% end %>
           </div>
         </div>
+
+      <% if @style.beers.present? %>
+      <br>
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h5 class="card-title">Commercial Examples</h5>
+            <% @style.beers.each do |example| %>
+              <p><%= example.name %></p>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
       </div>
     </div>
   </div>
