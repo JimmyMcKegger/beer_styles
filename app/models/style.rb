@@ -56,9 +56,9 @@ class Style < ApplicationRecord
     where(bjcp_category: nil).or(where(overall_impression: nil)).or(where(overall_impression: ''))
   end
 
-  def commercial_examples
-    beers.pluck(:name)
-  end
+  # def commercial_examples
+  #   beers.pluck(:name)
+  # end
 
   private
 
