@@ -22,6 +22,12 @@ module Types
     field :mouthfeel, String, null: true
     field :history, String, null: true
     field :comments, String, null: true
+    field :tags, Types::TagType.connection_type, null: false
+
+    def tags(**_args)
+      object.tags
+    end
+
     field :vital_statistics, String, null: true
     field :commercial_examples, String, null: true
     field :created_at, GraphQL::Types::ISO8601DateTime, null: false
