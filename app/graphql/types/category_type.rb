@@ -16,7 +16,7 @@ module Types
     field :styles, Types::StyleType.connection_type, null: false
 
     def styles(**_args)
-      Style.all
+      object.styles
     end
 
     field :created_at, GraphQL::Types::ISO8601DateTime, null: false
