@@ -24,7 +24,8 @@ module Types
       context[:current_user]
     end
 
-    field :tags, Types::TagType.connection_type, null: false
+    field :tags, Types::TagType.connection_type, null: false,
+                 deprecation_reason: 'Use Query.tags for the catalogue. Tags have no child tags.'
 
     def tags(**_args)
       Tag.all
