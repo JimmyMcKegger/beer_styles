@@ -9,7 +9,8 @@ class CommercialExamplesTest < ActionDispatch::IntegrationTest
     category = Category.create!(name: 'Lager')
     lager = Style.create!(name: 'Light lager', category: category)
     Style.create!(name: 'Dark lager', category: category)
-    lager.beers.create!(name: 'First example')
+    names = ['First example', 'Second example']
+    names.each { |name| lager.beers.create!(name: name) }
     reader = User.create!(name: 'Reader', email: 'reader@example.test', password: 'password')
 
     post '/graphql', params: { query: '{ styles { nodes { name commercialExampleNames commercialExamples } } }' },
@@ -17,8 +18,9 @@ class CommercialExamplesTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     styles = response.parsed_body.fetch('data').fetch('styles').fetch('nodes').index_by { |style| style.fetch('name') }
-    assert_equal ['First example'], styles.fetch('Light lager').fetch('commercialExampleNames')
-    assert_equal '["First example"]', styles.fetch('Light lager').fetch('commercialExamples')
+    light = styles.fetch('Light lager')
+    assert_equal names, light.fetch('commercialExampleNames').sort
+    assert_equal names, JSON.parse(light.fetch('commercialExamples')).sort
     assert_equal [], styles.fetch('Dark lager').fetch('commercialExampleNames')
   end
 end
