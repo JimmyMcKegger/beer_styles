@@ -1,0 +1,37 @@
+name: Rails and Playwright
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Check migrations, eager loading and Rails tests
+        env:
+          RAILS_ENV: test
+        run: |
+          bin/rails db:migrate
+          bin/rails zeitwerk:check
+          bin/rails test:all
+      - run: npm run test:e2e
+      - name: Compile production assets
+        env:
+          RAILS_ENV: production
+          SECRET_KEY_BASE_DUMMY: '1'
+        run: bin/rails assets:precompile
