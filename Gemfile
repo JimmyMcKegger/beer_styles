@@ -53,6 +53,7 @@ gem 'bootstrap', '~> 5.3.2'
 gem 'jquery-rails'
 
 gem 'graphql'
+gem 'graphiql-rails'
 
 gem 'mini_racer'
 
@@ -71,7 +72,6 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem 'awesome_print'
-  gem 'graphiql-rails'
   gem 'pry-rails'
   gem 'web-console'
   # Add speed badges [https://github.com/MiniProfiler/rack-mini-profiler]
