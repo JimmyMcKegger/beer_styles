@@ -2,7 +2,7 @@
 
 module Types
   class TagType < Types::BaseObject
-    implements GraphQL::Types::Relay::Node
+    implements Types::NodeType
 
     description 'A descriptive tag for grouping styles of beer'
     field :id, ID, null: false

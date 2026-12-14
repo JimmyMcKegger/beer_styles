@@ -7,29 +7,28 @@ class BeersSchema < GraphQL::Schema
   # For batch-loading (see https://graphql-ruby.org/dataloader/overview.html)
   use GraphQL::Dataloader
 
-  # GraphQL-Ruby calls this when something goes wrong while running a query:
+  NODE_TYPES = {
+    Category => Types::CategoryType,
+    Style => Types::StyleType,
+    Tag => Types::TagType
+  }.freeze
 
-  # Union and Interface Resolution
-  def self.resolve_type(_abstract_type, _obj, _ctx)
-    # TODO: Implement this method
-    # to return the correct GraphQL object type for `obj`
-    raise(GraphQL::RequiredImplementationMissingError)
+  def self.resolve_type(_abstract_type, object, _context)
+    NODE_TYPES.fetch(object.class)
   end
 
   # Stop validating when it encounters this many errors:
   validate_max_errors(100)
 
-  # Relay-style Object Identification:
-
-  # Return a string UUID for `object`
-  def self.id_from_object(object, _type_definition, _query_ctx)
-    # For example, use Rails' GlobalID library (https://github.com/rails/globalid):
-    object.to_gid_param
+  def self.id_from_object(object, _type_definition, _context)
+    object.to_global_id.to_s
   end
 
-  # Given a string UUID, find the object
-  def self.object_from_id(global_id, _query_ctx)
-    # For example, use Rails' GlobalID library (https://github.com/rails/globalid):
-    GlobalID.find(global_id)
+  def self.object_from_id(id, _context)
+    gid = GlobalID.parse(id)
+    return unless gid && gid.app == GlobalID.app
+
+    model = NODE_TYPES.keys.find { |candidate| candidate.name == gid.model_name }
+    model&.find_by(id: gid.model_id)
   end
 end

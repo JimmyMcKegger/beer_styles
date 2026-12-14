@@ -2,7 +2,7 @@
 
 module Types
   class StyleType < Types::BaseObject
-    implements GraphQL::Types::Relay::Node
+    implements Types::NodeType
 
     description 'A style of beer'
     field :id, ID, null: false

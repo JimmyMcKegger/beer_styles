@@ -2,7 +2,7 @@
 
 module Types
   class CategoryType < Types::BaseObject
-    implements GraphQL::Types::Relay::Node
+    implements Types::NodeType
 
     description 'A category of beer styles'
     field :id, ID, null: false
