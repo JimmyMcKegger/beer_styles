@@ -6,12 +6,13 @@ class TagCatalogueTest < ActionDispatch::IntegrationTest
   self.fixture_table_names = []
 
   test 'the root catalogue replaces the deprecated nested tags field' do
-    Tag.create!(name: 'pale')
+    names = %w[balanced pale]
+    names.each { |name| Tag.create!(name: name) }
     reader = User.create!(name: 'Reader', email: 'reader@example.test', password: 'password')
     query = <<~GRAPHQL
       {
         __type(name: "Tag") { fields(includeDeprecated: true) { name isDeprecated deprecationReason } }
-        tags(first: 1) { nodes { name tags(first: 1) { nodes { name } } } }
+        tags(first: 2) { nodes { name tags(first: 2) { nodes { name } } } }
       }
     GRAPHQL
     post '/graphql', params: { query: query },
@@ -22,8 +23,10 @@ class TagCatalogueTest < ActionDispatch::IntegrationTest
     field = data.fetch('__type').fetch('fields').find { |item| item.fetch('name') == 'tags' }
     assert field.fetch('isDeprecated')
     assert_includes field.fetch('deprecationReason'), 'Query.tags'
-    tag = data.fetch('tags').fetch('nodes').first
-    assert_equal 'pale', tag.fetch('name')
-    assert_equal [{ 'name' => 'pale' }], tag.fetch('tags').fetch('nodes')
+    tags = data.fetch('tags').fetch('nodes')
+    assert_equal names, tags.pluck('name').sort
+    tags.each do |tag|
+      assert_equal names, tag.fetch('tags').fetch('nodes').pluck('name').sort
+    end
   end
 end
