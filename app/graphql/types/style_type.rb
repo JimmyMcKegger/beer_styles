@@ -29,7 +29,13 @@ module Types
     end
 
     field :vital_statistics, String, null: true
-    field :commercial_examples, String, null: true
+    field :commercial_examples, String, null: true, deprecation_reason: 'Use commercialExampleNames.'
+    field :commercial_example_names, [String], null: false
+
+    def commercial_example_names
+      object.commercial_examples.compact
+    end
+
     field :created_at, GraphQL::Types::ISO8601DateTime, null: false
     field :updated_at, GraphQL::Types::ISO8601DateTime, null: false
 
